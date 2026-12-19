@@ -1,0 +1,26 @@
+# Data contracts: the agreed shape of every source. Pipelines read from these, tests enforce them.
+# owner = which "hat" is responsible. keys are logical primary keys.
+guests:
+  store: postgres.ticketing
+  key: guest_id
+  columns: [guest_id, first_name, last_name, home_city, created_at]
+orders:
+  store: postgres.ticketing
+  key: order_id
+  columns: [order_id, guest_id, order_ts, channel, party_size, total_amount]
+tickets:
+  store: postgres.ticketing
+  key: ticket_id
+  columns: [ticket_id, order_id, ticket_type_id, visit_date, price]
+pos_transactions:
+  store: mysql.pos
+  key: txn_id
+  columns: [txn_id, outlet_id, guest_id, txn_ts, item_count, amount, payment_method]
+staff_shifts:
+  store: csv
+  key: null
+  columns: [shift_date, staff_id, role, hours]
+weather_daily:
+  store: parquet (api)
+  key: date
+  columns: [date, temp_max_c, precip_mm, source, visitors]

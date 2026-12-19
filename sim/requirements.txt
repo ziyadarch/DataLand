@@ -1,0 +1,9 @@
+pandas
+numpy
+pyarrow
+pyyaml
+requests
+sqlalchemy
+psycopg2-binary
+pymysql
+pytest
